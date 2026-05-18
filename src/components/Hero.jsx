@@ -60,7 +60,7 @@ const Hero = () => {
             {/* CTA buttons */}
             <div className="a5" style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
               <a href="#contact" className="btn-primary">Get In Touch</a>
-              <a href="https://drive.google.com/file/d/1HHB0O_z-cwSL8w_m42gy2t_i4kH55qpu/edit?usp=sharing" className="btn-outline">
+              <a href="https://drive.google.com/file/d/1er2skMaP8Oum9Z4xtRiMzSzgWqGWX6i6/view?usp=drive_link" className="btn-outline">
                 <DownloadIcon size={15} /> Download CV
               </a>
             </div>

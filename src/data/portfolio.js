@@ -9,7 +9,7 @@ export const TYPING_ROLES = [
 ];
 
 export const SKILLS = {
-  Frontend: ['React.js', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Redux Toolkit', 'Context API'],
+  Frontend: ['Next.js', 'React.js', 'TypeScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Redux Toolkit', 'Context API'],
   Backend: ['Node.js', 'Express.js', 'REST APIs', 'Socket.io', 'Flask', 'JWT / OAuth', 'RBAC', 'Swagger'],
   Database: ['MongoDB', 'PostgreSQL', 'Supabase', 'Neon DB'],
   Tools: ['Git', 'GitHub', 'Postman', 'VS Code', 'npm', 'Figma'],
@@ -28,7 +28,7 @@ export const PROJECTS = [
     title: 'AI Interview Prep Platform',
     sub: 'Voice + AI Question Engine',
     desc: 'AI-powered platform to practice real-world technical & HR interview scenarios. Voice-based answering, dynamic Gemini-generated questions, real-time scoring and personalised feedback.',
-    stack: ['React.js', 'Node.js', 'Express.js', 'Gemini Flash API', 'Clerk Auth', 'Neon DB', 'Tailwind CSS'],
+    stack: ['Next.js','React.js', 'Node.js', 'Express.js', 'Gemini Flash API', 'Clerk Auth', 'Neon DB', 'Tailwind CSS'],
     github: 'https://github.com/VasanthanVK/Skills-Development-Using-AI-Drive',
     accent: '#05ffa1',
   },

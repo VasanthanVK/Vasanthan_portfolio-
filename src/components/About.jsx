@@ -2,12 +2,15 @@ import { useReveal } from '../hooks/usePortfolio';
 import SectionLabel from './SectionLabel';
 
 const TECH_CARDS = [
-  { icon: '⚡', title: 'JavaScript', sub: 'TypeScript too' },
+  { icon: '▲', title: 'Next.js', sub: 'React framework' },
   { icon: '⚛️', title: 'React.js', sub: 'Frontend core' },
+  { icon: '⚡', title: 'JavaScript', sub: 'TypeScript too' },
   { icon: '🟢', title: 'Node.js', sub: 'Backend runtime' },
   { icon: '🍃', title: 'MongoDB', sub: 'NoSQL database' },
   { icon: '🐍', title: 'Python', sub: 'Flask / scripting' },
   { icon: '🔌', title: 'Socket.io', sub: 'Real-time communication' },
+  { icon: '🧪', title: 'Flask', sub: 'Python Framework' },
+  { icon: '🐘', title: 'Supabase', sub: 'Backend as a Service' }
 ];
 
 const About = () => {
@@ -37,14 +40,32 @@ const About = () => {
             <p style={{ lineHeight: 1.8, color: 'var(--muted)', fontSize: '0.94rem' }}>
               My core expertise spans the <strong style={{ color: '#05ffa1' }}>MERN stack</strong> — React.js,
               Node.js, Express.js and MongoDB — combined with TypeScript and Tailwind CSS for
-              modern, scalable UIs. I also work with Python and Flask for lightweight backend services.
+              modern, scalable UIs.
             </p>
-            <p style={{ lineHeight: 1.8, color: 'var(--muted)', fontSize: '0.94rem' }}>
-              I'm particularly excited about{' '}
-              <strong style={{ color: '#00b4ff' }}>AI-integrated applications</strong>, real-time
-              systems (Socket.io), and clean backend architecture. My goal is to grow into a
-              professional Full Stack Developer building products that truly matter.
-            </p>
+            
+            <ul style={{ 
+              listStyle: 'none', padding: '10px 0', margin: 0, 
+              display: 'flex', flexDirection: 'column', gap: '14px' 
+            }}>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                <span style={{ color: '#05ffa1', fontSize: '1.2rem', lineHeight: '1.2' }}>✦</span>
+                <span style={{ fontSize: '0.94rem', color: 'var(--muted)', lineHeight: '1.6' }}>
+                  <strong style={{ color: 'var(--text)' }}>Full-Stack Architecture:</strong> Building scalable MERN apps with clean backend architecture.
+                </span>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                <span style={{ color: '#00b4ff', fontSize: '1.2rem', lineHeight: '1.2' }}>✦</span>
+                <span style={{ fontSize: '0.94rem', color: 'var(--muted)', lineHeight: '1.6' }}>
+                  <strong style={{ color: 'var(--text)' }}>AI Integrations:</strong> Leveraging Google Gemini API to build intelligent, dynamic applications.
+                </span>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                <span style={{ color: '#a78bfa', fontSize: '1.2rem', lineHeight: '1.2' }}>✦</span>
+                <span style={{ fontSize: '0.94rem', color: 'var(--muted)', lineHeight: '1.6' }}>
+                  <strong style={{ color: 'var(--text)' }}>Real-Time Systems:</strong> Implementing seamless WebSockets via Socket.io for instant data delivery.
+                </span>
+              </li>
+            </ul>
 
             {/* Tags */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 8 }}>
@@ -52,10 +73,11 @@ const About = () => {
                 <span
                   key={tag}
                   style={{
-                    padding: '5px 14px', borderRadius: 999,
+                    padding: '6px 16px', borderRadius: 999,
                     border: '1px solid rgba(5,255,161,0.3)',
-                    color: '#05ffa1', fontSize: '0.78rem', fontWeight: 600,
-                    background: 'rgba(5,255,161,0.06)',
+                    color: '#05ffa1', fontSize: '0.8rem', fontWeight: 600,
+                    background: 'linear-gradient(90deg, rgba(5,255,161,0.1) 0%, rgba(5,255,161,0.02) 100%)',
+                    boxShadow: '0 0 10px rgba(5,255,161,0.05)'
                   }}
                 >
                   {tag}
@@ -65,28 +87,36 @@ const About = () => {
           </div>
 
           {/* Tech grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
             {TECH_CARDS.map((card) => (
               <div
                 key={card.title}
                 style={{
-                  background: 'var(--bg)', border: '1px solid var(--border)',
-                  borderRadius: 12, padding: '16px',
-                  transition: 'border-color 0.2s, transform 0.2s',
+                  background: 'rgba(255, 255, 255, 0.03)', 
+                  border: '1px solid rgba(255,255,255,0.05)',
+                  backdropFilter: 'blur(10px)',
+                  borderRadius: 16, padding: '20px',
+                  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
                   cursor: 'default',
+                  position: 'relative',
+                  overflow: 'hidden'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(5,255,161,0.4)';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.borderColor = 'rgba(5,255,161,0.5)';
+                  e.currentTarget.style.transform = 'translateY(-4px)';
+                  e.currentTarget.style.boxShadow = '0 10px 30px -10px rgba(5,255,161,0.2)';
+                  e.currentTarget.style.background = 'rgba(5,255,161,0.05)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--border)';
+                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.05)';
                   e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'none';
+                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)';
                 }}
               >
-                <div style={{ fontSize: '1.5rem', marginBottom: 8 }}>{card.icon}</div>
-                <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text)' }}>{card.title}</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: 3 }}>{card.sub}</div>
+                <div style={{ fontSize: '1.8rem', marginBottom: 12 }}>{card.icon}</div>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text)' }}>{card.title}</div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: 4 }}>{card.sub}</div>
               </div>
             ))}
           </div>
