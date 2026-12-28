@@ -1,11 +1,26 @@
 import { useEffect, useState } from 'react';
+import { matchPath, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
+import { PROJECTS } from '../data/portfolio';
+
+const isKnownRoute = (pathname) => {
+  if (pathname === '/' || pathname === '/resume') return true;
+  const workMatch = matchPath('/work/:slug', pathname);
+  if (workMatch) {
+    return PROJECTS.some((p) => p.slug === workMatch.params.slug);
+  }
+  return false;
+};
 
 const PageLoader = () => {
-  const [show, setShow] = useState(true);
+  const { pathname } = useLocation();
+  const skipLoader = !isKnownRoute(pathname);
+  const [show, setShow] = useState(!skipLoader);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (skipLoader) return;
+
     const start = performance.now();
     const duration = 780;
     let raf = 0;
@@ -22,7 +37,9 @@ const PageLoader = () => {
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [skipLoader]);
+
+  if (skipLoader) return null;
 
   return (
     <AnimatePresence>
@@ -131,7 +148,7 @@ const PageLoader = () => {
             </div>
 
             <span className="mono" style={{ fontSize: 10, color: '#8E8B84', letterSpacing: '0.18em' }}>
-              FULL STACK · MERN · AI Engineer
+              FULL STACK · MERN · AI SYSTEMS
             </span>
           </motion.div>
         </motion.div>

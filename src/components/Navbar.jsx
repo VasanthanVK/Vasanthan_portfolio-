@@ -325,7 +325,7 @@ const Navbar = ({ dark, onToggle }) => {
               boxShadow: '0 20px 50px rgba(0,0,0,0.12)',
             }}
           >
-            {NAV_LINKS.map((link, idx) =>
+            {NAV_LINKS.map((link) =>
               link.to ? (
                 <Link
                   key={link.label}

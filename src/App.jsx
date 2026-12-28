@@ -12,6 +12,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CaseStudy from './components/CaseStudy';
 import ResumePage from './components/ResumePage';
+import NotFound from './components/NotFound';
 import AskDrawer from './components/AskDrawer';
 
 function HomePage({ dark }) {
@@ -48,6 +49,7 @@ function App() {
         <Route path="/" element={<HomePage dark={dark} />} />
         <Route path="/resume" element={<ResumePage />} />
         <Route path="/work/:slug" element={<CaseStudy dark={dark} />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       <Footer />
