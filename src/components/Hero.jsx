@@ -1,167 +1,153 @@
+import { motion } from 'motion/react';
+import { Mail } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from './Icons';
+import Lanyard from './Lanyard';
 import { useTyping } from '../hooks/usePortfolio';
 import { TYPING_ROLES } from '../data/portfolio';
-import { GithubIcon, LinkedinIcon, MailIcon, DownloadIcon } from './Icons';
 
 const Hero = () => {
   const typed = useTyping(TYPING_ROLES);
 
   return (
-    <section
-      id="hero"
+    <header
+      id="top"
+      className="wrap grid grid-cols-1 lg:grid-cols-2 items-center gap-10 lg:gap-12 pt-28 pb-12 lg:pt-32 lg:pb-16"
       style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
         position: 'relative',
-        overflow: 'hidden',
+        minHeight: 'max(680px, 100vh)',
       }}
     >
-      {/* Mesh blobs */}
-      <div
-        className="blob"
-        style={{ width: 500, height: 500, top: -120, left: -150, background: 'radial-gradient(circle, rgba(5,255,161,0.09), transparent 70%)' }}
-      />
-      <div
-        className="blob"
-        style={{ width: 400, height: 400, bottom: -100, right: -100, background: 'radial-gradient(circle, rgba(0,180,255,0.08), transparent 70%)' }}
-      />
+      {/* Left Copy */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
+        style={{ display: 'flex', flexDirection: 'column', gap: 24, zIndex: 2 }}
+      >
+  
 
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '110px 24px 60px', width: '100%', position: 'relative', zIndex: 1 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 48 }}>
+        {/* Editorial Headline */}
+        <h1
+          style={{
+            fontFamily: 'var(--serif)',
+            fontWeight: 400,
+            fontSize: 'clamp(54px, 7.5vw, 112px)',
+            lineHeight: 0.94,
+            letterSpacing: '-0.035em',
+            margin: 0,
+          }}
+        >
+          Hi, I&apos;m Vasanthan
+          <span
+            className="animate-spin-slow"
+            aria-hidden="true"
+            style={{
+              display: 'inline-block',
+              color: 'var(--pink)',
+              fontFamily: 'var(--sans)',
+              fontSize: '0.45em',
+              verticalAlign: '0.85em',
+              marginLeft: '0.08em',
+            }}
+          >
+            ✦
+          </span>
+          <br />
+          I build <em className="serif-italic">&amp; ship!</em>
+        </h1>
 
-          {/* ── Left: Text ── */}
-          <div style={{ flex: '1 1 340px', display: 'flex', flexDirection: 'column', gap: 22 }}>
-
-            {/* Badge */}
-            <div className="a1" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 14px', borderRadius: 999, border: '1px solid rgba(5,255,161,0.25)', background: 'rgba(5,255,161,0.05)', width: 'fit-content' }}>
-              <span className="animate-pulse-dot" style={{ width: 8, height: 8, borderRadius: '50%', background: '#05ffa1', display: 'inline-block' }} />
-              <span style={{ fontSize: '0.78rem', color: '#05ffa1', fontWeight: 600 }}>Open to Opportunities</span>
-            </div>
-
-            {/* Name */}
-            <div className="a2">
-              <h1 style={{ fontSize: 'clamp(2.8rem, 7vw, 5rem)', fontWeight: 800, lineHeight: 1.08, color: 'var(--text)' }}>
-                Vasanthan P<br />
-              </h1>
-            </div>
-
-            {/* Typing */}
-            <div className="a3" style={{ fontSize: 'clamp(1rem, 2.4vw, 1.35rem)', fontWeight: 500, minHeight: 36, color: 'var(--muted)' }}>
-              <span style={{ color: 'var(--text)' }}>{typed}</span>
-              <span className="animate-cursor" style={{ color: '#05ffa1', fontWeight: 300 }}>|</span>
-            </div>
-
-            {/* Tagline */}
-            <p className="a4" style={{ maxWidth: 480, lineHeight: 1.75, color: 'var(--muted)', fontSize: '0.95rem' }}>
-              Passionate about building <strong style={{ color: 'var(--text)' }}>scalable web applications</strong> and solving
-              real-world problems. MCA graduate skilled in MERN stack, AI integrations &amp; real-time systems.
-            </p>
-
-            {/* CTA buttons */}
-            <div className="a5" style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-              <a href="#contact" className="btn-primary">Get In Touch</a>
-              <a href="https://drive.google.com/file/d/1er2skMaP8Oum9Z4xtRiMzSzgWqGWX6i6/view?usp=drive_link" className="btn-outline">
-                <DownloadIcon size={15} /> Download CV
-              </a>
-            </div>
-
-            {/* Social links */}
-            <div className="a5" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 4 }}>
-              {[
-                { href: 'https://github.com/VasanthanVK', icon: <GithubIcon />, label: 'GitHub' },
-                { href: 'https://linkedin.com/in/vasanthan-p', icon: <LinkedinIcon />, label: 'LinkedIn' },
-                { href: 'mailto:kumarvasanthan26@gmail.com', icon: <MailIcon />, label: 'Email' },
-              ].map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    display: 'inline-flex', alignItems: 'center', gap: 6,
-                    padding: '7px 14px', borderRadius: 8,
-                    border: '1px solid var(--border)', textDecoration: 'none',
-                    color: 'var(--muted)', fontSize: '0.8rem', transition: 'all 0.2s',
-                  }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#05ffa1'; e.currentTarget.style.color = '#05ffa1'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.color = 'var(--muted)'; }}
-                >
-                  {s.icon} {s.label}
-                </a>
-              ))}
-            </div>
+        {/* Typing Role + Intro */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, maxWidth: 540 }}>
+          <div style={{ fontSize: 'clamp(17px, 2vw, 21px)', fontWeight: 500, minHeight: 30 }}>
+            <span style={{ color: 'var(--ink)' }}>{typed}</span>
+            <span className="animate-cursor-blink" style={{ color: 'var(--pink)', marginLeft: 2 }}>
+              |
+            </span>
           </div>
-
-          {/* ── Right: Avatar ── */}
-          <div className="animate-float" style={{ display: 'flex', justifyContent: 'center', flexShrink: 0 }}>
-            <div style={{ position: 'relative', width: 260, height: 260 }}>
-              {/* Spinning gradient ring */}
-              <div
-                className="animate-spin-slow"
-                style={{
-                  position: 'absolute', inset: 0, borderRadius: '50%',
-                  padding: 3,
-                  background: 'conic-gradient(from 0deg, #05ffa1, #00b4ff, #a78bfa, #05ffa1)',
-                }}
-              >
-                <div style={{ width: '100%', height: '100%', borderRadius: '50%', background: 'var(--bg)' }} />
-              </div>
-
-              {/* Avatar photo */}
-              <div
-                style={{
-                  position: 'absolute', inset: 6, borderRadius: '50%', overflow: 'hidden',
-                  background: 'linear-gradient(135deg, #0d2234, #071828)',
-                }}
-              >
-                <img
-                  src="/vasanth photo.jpeg"
-                  alt="Vasanthan P"
-                  style={{
-                    width: '100%', height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: 'top',
-                  }}
-                />
-              </div>
-
-              {/* Badge */}
-              <div
-                className="animate-glow"
-                style={{
-                  position: 'absolute', bottom: -4, right: -10,
-                  background: 'var(--card)', border: '1px solid rgba(5,255,161,0.3)',
-                  borderRadius: 10, padding: '5px 13px',
-                  fontSize: '0.72rem', fontWeight: 700, color: '#05ffa1',
-                }}
-              >
-                MCA Graduate
-              </div>
-            </div>
-          </div>
+          <p style={{ margin: 0, fontWeight: 300, fontSize: 'clamp(16px, 1.5vw, 19px)', lineHeight: 1.55, color: 'var(--gray)' }}>
+            MCA graduate &amp; Full Stack Developer building scalable apps with{' '}
+            <strong style={{ color: 'var(--ink)', fontWeight: 500 }}>React, Next.js, TypeScript</strong>,{' '}
+            <strong style={{ color: 'var(--ink)', fontWeight: 500 }}>Node.js / Fastify</strong>, Docker &amp; AI.
+          </p>
         </div>
 
-        {/* ── Stats Bar ── */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 64 }}>
-          {[['MERN', 'Core Stack'], ['8.1', 'CGPA'], ['2+', 'Projects Built'], ['2026', 'Grad Year'], ['Open', 'To Work']].map(([val, label]) => (
-            <div
-              key={label}
+        {/* Direct reach + Socials */}
+        <div
+          style={{
+            marginTop: 14,
+            paddingTop: 20,
+            borderTop: '1px solid var(--line)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'flex-end',
+            gap: 20,
+            maxWidth: 560,
+          }}
+        >
+          <div>
+            <small style={{ display: 'block', color: 'var(--gray)', fontSize: 13, marginBottom: 2 }}>
+              Say hi to me at
+            </small>
+            <a
+              href="mailto:kumarvasanthan26@gmail.com"
               style={{
-                flex: '1 1 100px', minWidth: 100,
-                background: 'var(--card)', border: '1px solid var(--border)',
-                borderRadius: 14, padding: '14px 20px', textAlign: 'center',
-                transition: 'border-color 0.2s',
+                fontSize: 'clamp(16px, 2vw, 19px)',
+                fontWeight: 500,
+                textDecoration: 'none',
+                transition: 'color 0.2s',
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'rgba(5,255,161,0.35)')}
-              onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--border)')}
+              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--pink)')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink)')}
             >
-              <div className="grad" style={{ fontSize: '1.5rem', fontWeight: 800 }}>{val}</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--muted)', marginTop: 3 }}>{label}</div>
-            </div>
-          ))}
+              kumarvasanthan26@gmail.com
+            </a>
+          </div>
+
+          <div style={{ display: 'flex', gap: 6 }}>
+            {[
+              { href: 'https://github.com/VasanthanVK', label: 'GitHub', icon: <GithubIcon size={19} /> },
+              { href: 'https://linkedin.com/in/vasanthan-p', label: 'LinkedIn', icon: <LinkedinIcon size={19} /> },
+              { href: 'mailto:kumarvasanthan26@gmail.com', label: 'Email', icon: <Mail size={19} /> },
+            ].map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target={item.label === 'Email' ? undefined : '_blank'}
+                rel={item.label === 'Email' ? undefined : 'noreferrer'}
+                aria-label={item.label}
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: 12,
+                  border: '1px solid var(--line)',
+                  background: 'var(--surface)',
+                  display: 'grid',
+                  placeItems: 'center',
+                  textDecoration: 'none',
+                  transition: 'background 0.2s, color 0.2s, transform 0.25s var(--ease)',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'var(--ink)';
+                  e.currentTarget.style.color = 'var(--bg)';
+                  e.currentTarget.style.transform = 'translateY(-3px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'var(--surface)';
+                  e.currentTarget.style.color = 'var(--ink)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}
+              >
+                {item.icon}
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </motion.div>
+
+      {/* Right: Swinging Pendulum Lanyard ID Badge */}
+      <Lanyard />
+    </header>
   );
 };
 
